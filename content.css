@@ -1,0 +1,192 @@
+/* ============================================================
+   Gmail Spam Detector — Content Script Styles
+   All classes namespaced with `spam-detector-` to avoid
+   collisions with Gmail's own CSS.
+   ============================================================ */
+
+/* ---- Inbox row highlight ---- */
+.spam-detector-row-flagged {
+  position: relative;
+  border-left: 4px solid #ef4444 !important;
+  background: linear-gradient(90deg,
+    rgba(239, 68, 68, 0.08) 0%,
+    transparent 40%) !important;
+}
+
+/* ---- Warning badge injected into row ---- */
+.spam-detector-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  margin-left: 8px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #fff;
+  font-family: 'Google Sans', 'Segoe UI', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  vertical-align: middle;
+  box-shadow: 0 1px 3px rgba(239, 68, 68, 0.35);
+  animation: spam-detector-fadeIn 0.35s ease-out;
+  cursor: default;
+  user-select: none;
+}
+
+.spam-detector-badge-icon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* ---- Confidence tooltip on hover ---- */
+.spam-detector-badge[title] {
+  position: relative;
+}
+
+/* ---- Email detail view banner ---- */
+.spam-detector-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #fef2f2, #fee2e2);
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+  font-family: 'Google Sans', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  animation: spam-detector-slideDown 0.3s ease-out;
+}
+
+.spam-detector-banner-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.spam-detector-banner-text {
+  flex: 1;
+}
+
+.spam-detector-banner-confidence {
+  font-size: 11px;
+  color: #b91c1c;
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+/* ---- Toast notification ---- */
+.spam-detector-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1e1e2e, #2a2a3e);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f5f5f5;
+  font-family: 'Google Sans', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  backdrop-filter: blur(12px);
+  animation: spam-detector-toastIn 0.4s ease-out;
+  pointer-events: none;
+}
+
+.spam-detector-toast.spam-detector-toast-out {
+  animation: spam-detector-toastOut 0.3s ease-in forwards;
+}
+
+.spam-detector-toast-icon {
+  font-size: 18px;
+}
+
+.spam-detector-toast-count {
+  color: #ef4444;
+  font-weight: 700;
+}
+
+/* ---- Scanning pulse indicator ---- */
+.spam-detector-scanning {
+  position: relative;
+}
+
+.spam-detector-scanning::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f59e0b;
+  transform: translateY(-50%);
+  animation: spam-detector-pulse 1.2s ease-in-out infinite;
+}
+
+/* ---- Animations ---- */
+@keyframes spam-detector-fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spam-detector-slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spam-detector-toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spam-detector-toastOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+}
+
+@keyframes spam-detector-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: translateY(-50%) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.2);
+  }
+}

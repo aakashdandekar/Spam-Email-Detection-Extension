@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail Spam Detector",
+  "version": "1.0.0",
+  "description": "Automatically detects spam emails in Gmail using machine learning and marks them with visual warnings.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://mail.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Gmail Spam Detector"
+  }
+}
